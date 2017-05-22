@@ -39,7 +39,7 @@ open class Popover: UIView {
   open var popoverType: PopoverType = .down
   open var blackOverlayColor: UIColor = UIColor(white: 0.0, alpha: 0.2)
   open var overlayBlur: UIBlurEffect?
-  open var popoverColor: UIColor = UIColor.white
+  dynamic var popoverColor: UIColor = UIColor.white
   open var dismissOnBlackOverlayTap: Bool = true
   open var showBlackOverlay: Bool = true
   open var highlightFromView: Bool = false
@@ -428,4 +428,9 @@ open class Popover: UIView {
   fileprivate func radians(_ degrees: CGFloat) -> CGFloat {
     return CGFloat.pi * degrees / 180
   }
+    
+    open override func tintColorDidChange() {
+        self.setNeedsDisplay()
+    }
+    
 }
