@@ -39,7 +39,7 @@ open class Popover: UIView {
   open var popoverType: PopoverType = .down
   open var blackOverlayColor: UIColor = UIColor(white: 0.0, alpha: 0.2)
   open var overlayBlur: UIBlurEffect?
-  dynamic var popoverColor: UIColor = UIColor.white
+  @objc dynamic var popoverColor: UIColor = UIColor.white
   open var dismissOnBlackOverlayTap: Bool = true
   open var showBlackOverlay: Bool = true
   open var highlightFromView: Bool = false
@@ -267,7 +267,7 @@ open class Popover: UIView {
     UIView.animate(withDuration: self.animationIn / 3,
       delay: 0,
       options: .curveLinear,
-      animations: { _ in
+      animations: { 
         self.blackOverlay.alpha = 1
       }, completion: { _ in
     })
@@ -278,7 +278,7 @@ open class Popover: UIView {
     return true
   }
 
-  open func dismiss() {
+  @objc open func dismiss() {
     if self.superview != nil {
       self.willDismissHandler?()
       UIView.animate(withDuration: self.animationOut, delay: 0,
