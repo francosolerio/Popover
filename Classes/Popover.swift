@@ -39,7 +39,7 @@ open class Popover: UIView {
   open var popoverType: PopoverType = .down
   open var blackOverlayColor: UIColor = UIColor(white: 0.0, alpha: 0.2)
   open var overlayBlur: UIBlurEffect?
-  @objc dynamic var popoverColor: UIColor = UIColor.white
+  @objc dynamic var popoverColor: UIColor = UIColor.secondarySystemBackground
   open var dismissOnBlackOverlayTap: Bool = true
   open var showBlackOverlay: Bool = true
   open var highlightFromView: Bool = false
