@@ -174,7 +174,8 @@ open class Popover: UIView {
   }
 
   open func showAsDialog(_ contentView: UIView) {
-    self.showAsDialog(contentView, inView: UIApplication.shared.windows.first!)
+      guard let windowScene = contentView.scene as? UIWindowScene ?? UIApplication.shared.connectedScenes.first as? UIWindowScene, let window = windowScene.windows.first else {return}
+      self.showAsDialog(contentView, inView: window)
   }
 
   open func showAsDialog(_ contentView: UIView, inView: UIView) {
@@ -185,7 +186,8 @@ open class Popover: UIView {
   }
 
   open func show(_ contentView: UIView, fromView: UIView) {
-    self.show(contentView, fromView: fromView, inView: UIApplication.shared.windows.first!)
+      guard let windowScene = fromView.scene as? UIWindowScene, let window = windowScene.windows.first else {return}
+      self.show(contentView, fromView: fromView, inView: window)
   }
 
   open func show(_ contentView: UIView, fromView: UIView, inView: UIView) {
@@ -205,7 +207,8 @@ open class Popover: UIView {
   }
 
   open func show(_ contentView: UIView, point: CGPoint) {
-    self.show(contentView, point: point, inView: UIApplication.shared.windows.first!)
+      guard let windowScene = contentView.scene as? UIWindowScene ?? UIApplication.shared.connectedScenes.first as? UIWindowScene, let window = windowScene.windows.first else {return}
+      self.show(contentView, point: point, inView: window)
   }
 
   open func show(_ contentView: UIView, point: CGPoint, inView: UIView) {
